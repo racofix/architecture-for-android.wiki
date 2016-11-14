@@ -1,1 +1,14 @@
-## Basic Usage describe
+## Basic框架支持的功能
+- 新颖的Mvp模式
+- 网络请求的封装
+- 强大的漂亮日志
+- 列表数据的统一业务处理
+- 多种样式上拉加载、下拉刷新
+- App crash 异常的处理
+- Loading页面的统一处理
+- 快速实现广告轮播图、引导页功能
+- 快速实现底部导航功能
+- 右滑页面关闭当前Activity
+- 万能的Adapter
+- 通知栏沉浸式
+- Glide加载圆角图片 GlideCircleTransform
