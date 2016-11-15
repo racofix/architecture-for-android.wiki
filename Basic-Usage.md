@@ -1,3 +1,26 @@
+## 搭建一个新的Android项目，你会怎么做？
+```
+每个人对应用框架的理解不相同，但是最终达到的效果应该是一样：
+①降低项目的复杂性
+②易扩展、易修改、可重用性强、可维护性强
+③职责单一，功能清晰
+```
+在android开发项目中，我们首先要考虑每个项目的共同点，比如说：Mvp、网络请求层、Base存放View的基类、Log日志、App crash、刷新加载更多、Loading、广告图、支持ListView,RecyclerView的BaseAdater、通知栏沉浸式、图片加载缓存、底部导航功能．．．
+那么这些功能是每个项目都必须需要的功能，那么可不可以以把这些通用的东西抽取呢？从自己的一些实践经验来总结这部分通用的东西作为一份善意的分享。
+
+## 项目工程搭建
+[App工程结构搭建：几种常见Android代码架构分析](http://blog.csdn.net/hpb21/article/details/45399569)
+
+![App工程包结构.png](http://upload-images.jianshu.io/upload_images/893513-24d5f6406fc91d8f.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+
+包名的作用一目了然，在别人接手这个项目的时候就会相对简单
+- adapter 适配器，如果业务复杂，根据不同的业务可以添加子包来进行分类
+- api 网络请求层的封装 retrofit &okhttp3 &rxjava
+- base 用来存放View的基类，例如BaseAcitivity、BaseFragment、BaseSwipeBackActivity、BasePresent
+- manage 用来存放一些通用的管理类: Crash、ImageLoader、Logger
+- model 封装Mvp Logic池，通过注解的方式contact和presenter进行实例化和bindView，使用时直接使用mPresenter
+- ui 自定义View 滑动删除，底部导航
+
 ## Basic框架支持的功能
 - 新颖的Mvp模式
 - 网络请求的封装
