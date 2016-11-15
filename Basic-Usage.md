@@ -21,6 +21,14 @@
 - model 封装Mvp Logic池，通过注解的方式contact和presenter进行实例化和bindView，使用时直接使用mPresenter
 - ui 自定义View 滑动删除，底部导航
 
+## common libraries 开源库的选型
+- android-architecture: [谷歌Mvp示例code-Android Architecture Blueprints [beta] - MVP + Dagger2](https://github.com/googlesamples/android-architecture)
+- retrofit: [retrofit Square出品的网络请求库，极大的减少了http请求的代码和步骤.](https://github.com/square/retrofit)
+- okhttp: [据说Android4.4的源码中可以看到HttpURLConnection已经替换成OkHttp实现了](https://github.com/square/okhttp)
+- rxjava: [rxjava提供优雅的响应式Api解决异步请求.](https://github.com/ReactiveX/RxJava)
+- ButterKnife: [ButterKnife解放控件对象实例化,从此告别findviewbyId](http://www.cnblogs.com/flyme/p/4517560.html)
+- gilde: [Google推荐:Glide功能强大图片加载缓存库](https://github.com/bumptech/glide)
+
 ## Basic框架支持的功能
 - 新颖的Mvp模式
 - 网络请求的封装
