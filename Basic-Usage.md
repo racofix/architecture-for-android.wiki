@@ -28,6 +28,7 @@
 - rxjava: [rxjava提供优雅的响应式Api解决异步请求.](https://github.com/ReactiveX/RxJava)
 - ButterKnife: [ButterKnife解放控件对象实例化,从此告别findviewbyId](http://www.cnblogs.com/flyme/p/4517560.html)
 - gilde: [Google推荐:Glide功能强大图片加载缓存库](https://github.com/bumptech/glide)
+- LeakCanary: [LeakCanarySquare出品的专门用来检测Android和Java的内存泄漏,通过通知栏提示内存泄漏信息](https://github.com/square/leakcanary)
 
 ## Basic框架支持的功能
 - 新颖的Mvp模式
