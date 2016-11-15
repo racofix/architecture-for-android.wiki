@@ -1,3 +1,4 @@
+![576d518130720.png](http://upload-images.jianshu.io/upload_images/893513-1def4a8f5cf23400.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 ## 搭建一个新的Android项目，你会怎么做？
 ```
 每个人对应用框架的理解不相同，但是最终达到的效果应该是一样：
@@ -44,4 +45,41 @@ Logger
   .methodCount(3)                 // default 2
   .hideThreadInfo()               // default shown
   .logLevel(BuildConfig.DEBUG ? LogLevel.FULL : LogLevel.NONE)  // default LogLevel.FULL
+```
+#### Your interface Presenter and  PresenterImpl class for mvp
+```
+@Implement(MainLogicImpl.class)
+public interface MainLogicI {
+    void onLoadData2Remote();
+
+    interface MainView extends BaseView {
+        void onLoadSuccessHandler(String responce);
+    }
+}
+
+public class MainLogicImpl extends BasePresenter<MainLogicI.MainView>
+    implements MainLogicI {
+    @Override
+    public void onLoadData2Remote() {
+        getView().onLoadSuccessHandler("请求成功,返回数据");
+    }
+}
+```
+#### Your activity or fragment 初始化PresenterImpl实例(不需要实例不需要重写这两个方法)
+```
+   @Override
+    protected Class getLogicClazz() {
+        return your interface MainLogicI class;//return MainLogic.class是Presenter要实现的接口
+    }
+
+    @Override
+    protected void onInitData2Remote() {
+        super.onInitData2Remote();
+    }
+
+activity implements MainLogicI.MainView
+ @Override
+ public void onLoadSuccessHandler(String responce) {
+   //返回的数据结果
+ }
 ```
