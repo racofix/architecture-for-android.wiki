@@ -37,6 +37,12 @@ dependencies {
     compile 'com.meikoz.basic:core:1.0.2'
 }
 ```
-#### Logger初始化如果修改Tag
-Logger.init(getPackageName()).hideThreadInfo().methodCount(3);
+#### Application init Logger，Note:Use LogLevel.NONE for the release versions.
+```
+Logger
+  .init(getPackageName())         // default PRETTYLOGGER or use just init()
+  .methodCount(3)                 // default 2
+  .hideThreadInfo()               // default shown
+  .logLevel(BuildConfig.DEBUG ? LogLevel.FULL : LogLevel.NONE)  // default LogLevel.FULL
+```
 
