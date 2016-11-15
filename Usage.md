@@ -23,7 +23,7 @@
 - ui 自定义View 滑动删除，底部导航
 
 ## common libraries 开源库的选型
-- android-architecture: [谷歌Mvp示例code-Android Architecture Blueprints [beta] - MVP + Dagger2](https://github.com/googlesamples/android-architecture)
+- android-architecture: [谷歌Mvp示例code-Android Architecture MVP + Dagger2](https://github.com/googlesamples/android-architecture)
 - retrofit: [retrofit Square出品的网络请求库，极大的减少了http请求的代码和步骤.](https://github.com/square/retrofit)
 - okhttp: [据说Android4.4的源码中可以看到HttpURLConnection已经替换成OkHttp实现了](https://github.com/square/okhttp)
 - rxjava: [rxjava提供优雅的响应式Api解决异步请求.](https://github.com/ReactiveX/RxJava)
