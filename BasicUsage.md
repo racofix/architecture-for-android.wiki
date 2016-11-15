@@ -30,17 +30,13 @@
 - gilde: [Google推荐:Glide功能强大图片加载缓存库](https://github.com/bumptech/glide)
 - LeakCanary: [LeakCanarySquare出品的专门用来检测Android和Java的内存泄漏](https://github.com/square/leakcanary)
 
-## Basic框架支持的功能
-- 新颖的Mvp模式
-- 网络请求的封装
-- 强大的漂亮日志
-- 列表数据的统一业务处理
-- 多种样式上拉加载、下拉刷新
-- App crash 异常的处理
-- Loading页面的统一处理
-- 快速实现广告轮播图、引导页功能
-- 快速实现底部导航功能
-- 右滑页面关闭当前Activity
-- 万能的Adapter
-- 通知栏沉浸式
-- Glide加载圆角图片 GlideCircleTransform
+## Usage Gradle
+#### build.gradle导入Basic框架
+```
+dependencies {
+    compile 'com.meikoz.basic:core:1.0.2'
+}
+```
+#### Logger初始化如果修改Tag
+Logger.init(getPackageName()).hideThreadInfo().methodCount(3);
+
