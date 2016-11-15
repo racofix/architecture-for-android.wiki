@@ -30,6 +30,18 @@
 - ButterKnife: [ButterKnife解放控件对象实例化,从此告别findviewbyId](http://www.cnblogs.com/flyme/p/4517560.html)
 - gilde: [Google推荐:Glide功能强大图片加载缓存库](https://github.com/bumptech/glide)
 - LeakCanary: [LeakCanarySquare出品的专门用来检测Android和Java的内存泄漏](https://github.com/square/leakcanary)
+```
+//squareup
+compile 'com.squareup.retrofit2:retrofit:2.1.0'
+compile 'com.squareup.retrofit2:converter-gson:2.1.0'
+compile 'com.squareup.retrofit2:adapter-rxjava:2.1.0'
+compile 'com.squareup.okhttp3:logging-interceptor:3.4.1'
+compile 'com.jakewharton:butterknife:7.0.1'
+compile 'com.github.bumptech.glide:glide:3.7.0'
+compile 'io.reactivex:rxjava:1.1.5'
+compile 'io.reactivex:rxandroid:1.2.0'
+compile 'com.jcodecraeer:xrecyclerview:1.2.7'
+```
 
 ## Usage Gradle
 #### build.gradle导入Basic框架
