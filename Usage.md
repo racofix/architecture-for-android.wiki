@@ -47,7 +47,7 @@ compile 'com.jcodecraeer:xrecyclerview:1.2.7'
 #### build.gradle导入Basic框架
 ```
 dependencies {
-    compile 'com.meikoz.basic:core:1.0.2'
+    compile 'com.meikoz.basic:core:1.0.5'
 }
 ```
 #### Application init Logger，Note:Use LogLevel.NONE for the release versions.
@@ -97,7 +97,7 @@ activity implements MainLogicI.MainView
    //返回的数据结果
  }
 ```
-## 更多示例代码请查看https://github.com/meikoz/Basic/wiki/Usage
+## 更多代码https://github.com/meikoz/Basic/wiki/Usage
 ```
 感谢所有为Open Sourece做无私贡献Developer和Organizations,使我们学习到更多的知识
 ```
