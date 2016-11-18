@@ -77,7 +77,9 @@ public class MainLogicImpl extends BasePresenter<MainLogicI.MainView>
     }
 }
 ```
-#### Your activity or fragment 初始化PresenterImpl实例(不需要实例不需要重写这两个方法)
+#### mvp使用方法,不需要每次都初始化Presenter和bindView
+如果你的Activity需要Present重写super.onInitData2Remote();然后BaseActivity调用getLogicImpl()返回Presenter实例并且bindView，如果Presenter池子中含有当前Presenter直接取出，如果没有实例就add到Presenter池子中.
+那么你在Activity/Fragment中就可以直接使用（MainLogicImpl）mPresent，直接强转成你要使用的presenter实例
 ```
    @Override
     protected Class getLogicClazz() {
@@ -95,7 +97,7 @@ activity implements MainLogicI.MainView
    //返回的数据结果
  }
 ```
-## 更多示例代码请查看[Github](https://github.com/meikoz/Basic)
+## 更多示例代码请查看https://github.com/meikoz/Basic/wiki/Usage
 ```
 感谢所有为Open Sourece做无私贡献Developer和Organizations,使我们学习到更多的知识
 ```
