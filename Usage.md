@@ -49,6 +49,8 @@ compile 'com.jcodecraeer:xrecyclerview:1.2.7'
 [Basic框架](https://github.com/meikoz/Basic)
 [仿开眼Demo示例:Basic+Retrofit+Okhttp+Rxjava+Glide](https://github.com/meikoz/Eyepetizer)
 请大家多多关注star和提意见给予支持，从自己的一些实践经验来总结这部分通用的东西作为一份善意的分享。
+> @User:码农小阿新
+> [@GitHub: https://github.com/meikoz](https://github.com/meikoz)
 
 ## How Usage
 ####Step 1:
