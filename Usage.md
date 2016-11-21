@@ -87,6 +87,8 @@ public class MainLogicImpl extends BasePresenter<MainLogicI.MainView>
 ```
 How to initialize use the Activity.
 ```
+class MainActivity extends Activity implements MainLogicI.MainView {
+
    @Override
     protected Class getLogicClazz() {
         return your interface MainLogicI class;// return MainLogic.class是Presenter要实现的接口
@@ -98,11 +100,11 @@ How to initialize use the Activity.
        ((MainLogicImpl) mPresenter).onLoadData2Remote();
     }
 
-MainActivity extends Activity implements MainLogicI.MainView
- @Override
- public void onLoadSuccessHandler(String response) {
-   //response是Presenter中返回的数据
- }
+    @Override
+    public void onLoadSuccessHandler(String response) {
+    //response是Presenter中返回的数据
+   }
+}
 ```
 - super.onInitData2Remote(); 会初始化Presnter并bindView
 
