@@ -43,22 +43,30 @@ compile 'io.reactivex:rxandroid:1.2.0'
 compile 'com.jcodecraeer:xrecyclerview:1.2.7'
 ```
 
-## Usage Gradle
-#### build.gradle导入Basic框架
+## How Usage
+####Step 1:
+Setup 'Basic' dependencies in build.gradle file:
 ```
 dependencies {
     compile 'com.meikoz.basic:core:1.0.5'
 }
 ```
-#### Application init Logger，Note:Use LogLevel.NONE for the release versions.
+####Step 2:
+Create subclass of Application extends MainApplication，initialize basic BuildConfig.debug is true in super.onCreate() method before for debug print log.
 ```
-Logger
-  .init(getPackageName())         // default PRETTYLOGGER or use just init()
-  .methodCount(3)                 // default 2
-  .hideThreadInfo()               // default shown
-  .logLevel(BuildConfig.DEBUG ? LogLevel.FULL : LogLevel.NONE)  // default LogLevel.FULL
+public class BaseApp extends MainApplication {
+    @Override
+    public void onCreate() {
+        RestApi.getInstance().deBug(true);
+        super.onCreate();
+    }
+}
 ```
-#### Your interface Presenter and  PresenterImpl class for mvp
+- RestApi.getInstance().deBug(true); 是为了Debug打印日志,请上线前删掉此方法#重要#
+
+####Step 3:
+app usage mvp pattern,  View and Presenter need things.
+View extends BaseView. Presenter extends BasePresenter<View>.
 ```
 @Implement(MainLogicImpl.class)
 public interface MainLogicI {
@@ -73,31 +81,31 @@ public class MainLogicImpl extends BasePresenter<MainLogicI.MainView>
     implements MainLogicI {
     @Override
     public void onLoadData2Remote() {
-        getView().onLoadSuccessHandler("请求成功,返回数据");
+        getView().onLoadSuccessHandler("请求成功,返回的数据");
     }
 }
 ```
-#### mvp使用方法,不需要每次都初始化Presenter和bindView
-如果你的Activity需要Present重写super.onInitData2Remote();然后BaseActivity调用getLogicImpl()返回Presenter实例并且bindView，如果Presenter池子中含有当前Presenter直接取出，如果没有实例就add到Presenter池子中.
-那么你在Activity/Fragment中就可以直接使用（MainLogicImpl）mPresent，直接强转成你要使用的presenter实例
+How to initialize use the Activity.
 ```
    @Override
     protected Class getLogicClazz() {
-        return your interface MainLogicI class;//return MainLogic.class是Presenter要实现的接口
+        return your interface MainLogicI class;// return MainLogic.class是Presenter要实现的接口
     }
 
     @Override
     protected void onInitData2Remote() {
         super.onInitData2Remote();
+       ((MainLogicImpl) mPresenter).onLoadData2Remote();
     }
 
-activity implements MainLogicI.MainView
+MainActivity extends Activity implements MainLogicI.MainView
  @Override
- public void onLoadSuccessHandler(String responce) {
-   //返回的数据结果
+ public void onLoadSuccessHandler(String response) {
+   //response是Presenter中返回的数据
  }
 ```
-## 更多代码https://github.com/meikoz/Basic/wiki/Usage
+- super.onInitData2Remote(); 会初始化Presnter并bindView
+
 ```
 感谢所有为Open Sourece做无私贡献Developer和Organizations,使我们学习到更多的知识
 ```
