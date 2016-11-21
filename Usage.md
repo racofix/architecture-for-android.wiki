@@ -1,3 +1,6 @@
+
+
+
 ![576d518130720.png](http://upload-images.jianshu.io/upload_images/893513-1def4a8f5cf23400.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 ## 搭建一个新的Android项目，你会怎么做？
 ```
@@ -91,7 +94,7 @@ class MainActivity extends Activity implements MainLogicI.MainView {
 
    @Override
     protected Class getLogicClazz() {
-        return your interface MainLogicI class;// return MainLogic.class是Presenter要实现的接口
+        return your interface MainLogicI class;// MainLogic是Presenter要实现的接口
     }
 
     @Override
@@ -108,6 +111,99 @@ class MainActivity extends Activity implements MainLogicI.MainView {
 ```
 - super.onInitData2Remote(); 会初始化Presnter并bindView
 
+##  cool feature
+#### feature 1：实现 Tab +fragment 功能
+![QQ图片20161121164914.png](http://upload-images.jianshu.io/upload_images/893513-1cdd1d8c8e4de636.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 ```
-感谢所有为Open Sourece做无私贡献Developer和Organizations,使我们学习到更多的知识
+public class MainAty extends AppCompatActivity {
+    private TabStripView navigateTabBar;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        navigateTabBar = (TabStripView) findViewById(R.id.navigateTabBar);
+        navigateTabBar.onRestoreInstanceState(savedInstanceState);
+
+        navigateTabBar.addTab(HomeFragment.class,
+            new TabStripView.TabParam(R.drawable.ic_tab_strip_icon_feed,
+                R.drawable.ic_tab_strip_icon_feed_selected,
+                R.string.tab_bar_text_feed));
+
+        navigateTabBar.addTab(DiscoveryFragment.class,
+            new TabStripView.TabParam(R.drawable.ic_tab_strip_icon_category,
+                R.drawable.ic_tab_strip_icon_category_selected,
+                R.string.tab_bar_text_category));
+
+        navigateTabBar.addTab(AutoFragment.class,
+            new TabStripView.TabParam(R.drawable.ic_tab_strip_icon_pgc,
+                R.drawable.ic_tab_strip_icon_pgc_selected,
+                R.string.tab_bar_text_pgc));
+
+        navigateTabBar.addTab(ProfileFragment.class,
+            new TabStripView.TabParam(R.drawable.ic_tab_strip_icon_profile,
+                R.drawable.ic_tab_strip_icon_profile_selected,
+                R.string.tab_bar_text_profile));
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle outState) {
+        super.onSaveInstanceState(outState);
+        navigateTabBar.onSaveInstanceState(outState);
+    }
+}
+```
+#### feature 2：实现仿ios弹窗效果
+![默认取消确定按钮.png](http://upload-images.jianshu.io/upload_images/893513-7f1ac79edc12065c.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+- setCancelable(true) 默认显示取消按钮,用法和原生AlertDialog写法一样
+```
+new SweetAlertDialog.Builder(MainActivity.this)
+             .setTitle("标题")
+             .setMessage("描述详细内容?")
+             .setCancelable(true)
+             .setPositiveButton("确认", new SweetAlertDialog.OnDialogClickListener() {
+                  @Override
+                   public void onClick(Dialog dialog, int which) {
+                      Toast.makeText(MainActivity.this, "确定按钮", Toast.LENGTH_SHORT).show();
+                   }
+              })
+             .show();
+```
+![只有一个确定按钮.png](http://upload-images.jianshu.io/upload_images/893513-4a519d42be5ad4f2.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![Uploading QQ图片20161121171109_005140.png . . .]
+
+- setCancelable(false) 这样就只显示一个按钮
+```
+new SweetAlertDialog.Builder(MainActivity.this)
+             .setTitle("标题")
+             .setMessage("描述详细内容?")
+             .setCancelable(false)
+             .setPositiveButton("确认", new SweetAlertDialog.OnDialogClickListener() {
+                  @Override
+                   public void onClick(Dialog dialog, int which) {
+                      Toast.makeText(MainActivity.this, "确定按钮", Toast.LENGTH_SHORT).show();
+                   }
+              })
+             .show();
+```
+![左右边都设置按钮.png](http://upload-images.jianshu.io/upload_images/893513-583cc4507caf1a6f.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+- 左右按钮自定义
+```
+new SweetAlertDialog.Builder(MainActivity.this)
+             .setTitle("标题")
+             .setMessage("描述详细内容?")
+             .setCancelable(false)
+             .setNegativeButton("左边", new SweetAlertDialog.OnDialogClickListener() {    
+              @Override    
+              public void onClick(Dialog dialog, int which) {        
+                      Toast.makeText(MainActivity.this, "左边" + which, Toast.LENGTH_SHORT).show();    
+              }})
+             .setPositiveButton("确认", new SweetAlertDialog.OnDialogClickListener() {
+                  @Override
+                   public void onClick(Dialog dialog, int which) {
+                      Toast.makeText(MainActivity.this, "确定按钮", Toast.LENGTH_SHORT).show();
+                   }
+              })
+             .show();
 ```
