@@ -207,3 +207,13 @@ new SweetAlertDialog.Builder(MainActivity.this)
               })
              .show();
 ```
+#### feature 3：CommonAdapter for ListView, RecyclerAdapter for RecyclerView 
+CommonAdapter for ListView, RecyclerAdapter for RecyclerView 
+实现 void convert(ViewHolder helper, T item); Replace getView（）;
+
+#### feature 4：Logger 漂亮的日志系统
+Logger.d(message);
+Logger.i(message);
+Logger.e(message);
+Logger.v(message);
+Logger.json(message);
