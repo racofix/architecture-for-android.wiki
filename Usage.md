@@ -217,3 +217,4 @@ Logger.i(message);
 Logger.e(message);
 Logger.v(message);
 Logger.json(message);
+![漂亮的日志.png](http://upload-images.jianshu.io/upload_images/893513-11a5574bd288548e.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
