@@ -46,7 +46,7 @@ compile 'com.jcodecraeer:xrecyclerview:1.2.7'
 
 ## 项目新建重构
 对Android一些常用功能做一些整理封装成basic框架，方便Android初始项目快速开发
-[Github:Basic](https://github.com/meikoz/Basic)
+[Basic框架](https://github.com/meikoz/Basic)
 [仿开眼Demo示例:Basic+Retrofit+Okhttp+Rxjava+Glide](https://github.com/meikoz/Eyepetizer)
 请大家多多关注star和提意见给予支持，从自己的一些实践经验来总结这部分通用的东西作为一份善意的分享。
 
@@ -242,3 +242,12 @@ Logger.e(message);
 Logger.v(message);
 Logger.json(message);
 ![漂亮的日志.png](http://upload-images.jianshu.io/upload_images/893513-11a5574bd288548e.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+
+## To do something v2.0.0
+- 网络请求前增加LoadingView，加完完成消失
+- 加载失败统一失败页面，支持重新请求
+- Activity销毁掉，关闭网络请求功能 避免报错
+- EyepetizerApp: 使用Basic框架完成开眼App
+
+## Email
+zhoujinlongdev@163.com
