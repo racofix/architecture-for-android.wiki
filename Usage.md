@@ -111,6 +111,26 @@ class MainActivity extends Activity implements MainLogicI.MainView {
 ```
 - super.onInitData2Remote(); 会初始化Presnter并bindView
 
+####Step 4:
+Network: Retrofit + okhttp
+根据不同业务生成不同Service
+```
+public class ApiManager {
+    public static APIService createApi() {
+        return RestApi.getInstance().create(APIService.class);
+    }
+    public static UserService createUserApi() {
+        return RestApi.getInstance().create(UserService.class);
+    }
+}
+
+public interface APIService {
+    String BASE_URL ="https://github.com/";
+    @GET("api/v1/user")
+    Call<Response> getUserInfo(@Query("uid") int uid);
+}
+```
+
 ##  cool feature
 #### feature 1：实现 Tab +fragment 功能
 ![QQ图片20161121164914.png](http://upload-images.jianshu.io/upload_images/893513-1cdd1d8c8e4de636.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
