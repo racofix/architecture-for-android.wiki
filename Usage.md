@@ -1,6 +1,4 @@
 
-
-
 ![576d518130720.png](http://upload-images.jianshu.io/upload_images/893513-1def4a8f5cf23400.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 ## 搭建一个新的Android项目，你会怎么做？
 ```
@@ -10,7 +8,7 @@
 ③职责单一，功能清晰
 ```
 在android开发项目中，我们首先要考虑每个项目的共同点，比如说：Mvp、网络请求层、Base存放View的基类、Log日志、App crash、刷新加载更多、Loading、广告图、支持ListView,RecyclerView的BaseAdater、通知栏沉浸式、图片加载缓存、底部导航功能．．．
-那么这些功能是每个项目都必须需要的功能，那么可不可以以把这些通用的东西抽取呢？从自己的一些实践经验来总结这部分通用的东西作为一份善意的分享。
+那么这些功能是每个项目都必须需要的功能，那么可不可以以把这些通用的东西抽取呢？
 
 ## 项目工程搭建
 [App工程结构搭建：几种常见Android代码架构分析](http://blog.csdn.net/hpb21/article/details/45399569)
@@ -45,6 +43,12 @@ compile 'io.reactivex:rxjava:1.1.5'
 compile 'io.reactivex:rxandroid:1.2.0'
 compile 'com.jcodecraeer:xrecyclerview:1.2.7'
 ```
+
+## 项目新建重构
+对Android一些常用功能做一些整理封装成basic框架，方便Android初始项目快速开发
+[Github:Basic](https://github.com/meikoz/Basic)
+[仿开眼Demo示例:Basic+Retrofit+Okhttp+Rxjava+Glide](https://github.com/meikoz/Eyepetizer)
+请大家多多关注star和提意见给予支持，从自己的一些实践经验来总结这部分通用的东西作为一份善意的分享。
 
 ## How Usage
 ####Step 1:
