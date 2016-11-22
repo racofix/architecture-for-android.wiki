@@ -52,6 +52,20 @@ compile 'com.jcodecraeer:xrecyclerview:1.2.7'
 > @User:码农小阿新
 > [@GitHub: https://github.com/meikoz](https://github.com/meikoz)
 
+## Where is the use ?
+- 新颖的Mvp模式
+- 网络请求的封装
+- 强大的漂亮日志
+- 列表数据的统一业务处理
+- 多种样式上拉加载、下拉刷新
+- App crash 异常的处理
+- 快速实现广告轮播图、引导页功能
+- 快速实现底部导航功能
+- 右滑页面关闭当前Activity
+- 万能的Adapter
+- 通知栏沉浸式
+- Glide加载圆角图片 GlideCircleTransform
+
 ## How Usage
 ####Step 1:
 Setup 'Basic' dependencies in build.gradle file:
@@ -253,3 +267,20 @@ Logger.json(message);
 
 ## Email
 zhoujinlongdev@163.com
+
+##License
+```
+Copyright 2016 meikoz
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+   http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+```
