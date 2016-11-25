@@ -85,7 +85,7 @@ public class BaseApp extends MainApplication {
     }
 }
 ```
-- RestApi.getInstance().deBug(true); 是为了Debug打印日志,请上线前删掉此方法#重要#
+- RestApi.getInstance().deBug(true); 是为了Debug打印日志,请上线前删掉此方法(重要)
 
 ####Step 3:
 app usage mvp pattern,  View and Presenter need things.
@@ -258,6 +258,25 @@ Logger.e(message);
 Logger.v(message);
 Logger.json(message);
 ![漂亮的日志.png](http://upload-images.jianshu.io/upload_images/893513-11a5574bd288548e.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+
+#### feature 5：Android Crash异常处理
+```
+Application onreate方法中初始化 异常保存本地,可以进行服务上传
+AndroidCrash.getInstance().init(this);
+```
+
+#### feature 6：快速实现广告轮播图CustomViewpager
+```
+CustomViewPageAdapter adapter = new CustomViewPageAdapter(getActivity(), getAdData());
+mViewpage.updateIndicatorView(getAdData().size(), 0);
+mViewpage.setAdapter(adapter);
+mViewpage.startScorll();
+```
+
+
+#### feature 7：实现右滑关闭当前页面
+
+![Paste_Image.png](http://upload-images.jianshu.io/upload_images/893513-ebe288b8a20f38e0.jpg?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 
 ## To do something v2.0.0
 - 网络请求前增加LoadingView，加完完成消失
